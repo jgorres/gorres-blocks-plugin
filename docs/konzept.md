@@ -1,6 +1,6 @@
 # Gorres Blocks – Konzept und Aufbau
 
-Version: 1.3 · Stand: 08.10.2026 · Plugin-Version: 1.3.0
+Version: 1.4 · Stand: 27.11.2026 · Plugin-Version: 1.4.0
 
 ## 1. Zweck
 
@@ -81,7 +81,8 @@ gorres-blocks/
 - Ausgeschaltete Blöcke werden nicht registriert: kein CSS, kein JS, kein
   Eintrag im Inserter. Bereits verwendete Blöcke zeigt der Editor dann als
   „nicht unterstützt", das gespeicherte Markup bleibt im Frontend erhalten.
-- `uninstall.php` löscht die Option.
+- `uninstall.php` löscht die Option, seit 1.4.0 je Site (Multisite-Schleife) zusammen mit den
+  Daten des Bewertungshinweises (Abschnitt 7).
 
 ## 6. Blöcke
 
@@ -162,10 +163,40 @@ per `require_once`, weil `render.php` je Instanz eingebunden wird),
 `style.scss`, `editor.scss`. Der Build kopiert PHP-Dateien mit
 `--webpack-copy-php`.
 
+## 7. Bewertungshinweis (Review Notice)
+
+Gemeinsames Modul aus `~/dev/jgorres-im-WP-Repository/_review-notice/` (Modul 1.0.0, Konzept
+dort). Es bittet Administratoren 14 Tage nach der Aktivierung einmal um eine Bewertung im
+WordPress-Verzeichnis: drei Links ohne JavaScript (bewerten, 30 Tage vertagen, nie wieder),
+Status je Benutzer, keine Datenübertragung. Eingebaut mit Plugin 1.4.0.
+
+- **Kopie:** `plugin/includes/class-jgor-gblk-review-notice.php`, erzeugt mit
+  `install.sh ../gorres-blocks --kurz gblk`. Nicht von Hand ändern; bei einer neuen
+  Modul-Version neu erzeugen (`install.sh --check` zeigt veraltete Kopien).
+- **Hauptdatei:** Klassendatei in `jgor_gblk_includes()`, `JGOR_GBLK_Review_Notice::init()`
+  beim Laden der Datei mit dem Screen `settings_page_gorres-blocks` (aus
+  `JGOR_GBLK_SETTINGS_PAGE`), `activate()` am Ende von `jgor_gblk_activate()`.
+- **Anzeige:** Dashboard, Plugin-Liste und Einstellungsseite, nur mit `manage_options`. Keine
+  Bedingung `is_in_use`.
+- **Daten:** Option `jgor_gblk_review_notice_installed` (Zeitstempel je Site, ohne Autoload)
+  und User-Meta `jgor_gblk_review_notice`.
+- **Deinstallation:** `uninstall.php` lädt die Klasse und ruft `uninstall()` je Site auf.
+- **Filter:** `jgor_gblk_review_notice_enabled`, `_days`, `_snooze_days`, `_screens`.
+- **Strings:** sieben neue in der `.pot`. Deutsche Übersetzungen liegen für dieses Plugin
+  noch nicht im Repo; die Formulierungen stehen wortgleich in den anderen Plugins.
+- **Solange das Plugin nicht im WordPress-Verzeichnis steht,** führt „Rate this plugin“ auf
+  eine Seite, die es dort noch nicht gibt. Der Hinweis erscheint frühestens 14 Tage nach der
+  Aktivierung; bis zur Freischaltung lässt er sich mit dem Filter
+  `jgor_gblk_review_notice_enabled` abschalten.
+- **Geprüft am 27.11.2026:** `composer check` ohne Befund, `./build.sh` schreibt
+  `dist/gorres-blocks-1.4.0.zip`, Funktionstest `tests/test-notice.js` auf `ggb.local` (mit
+  Einstellungsseite) ohne Fehler.
+
 ## Änderungen
 
 | Version | Datum | Änderung |
 | --- | --- | --- |
+| 1.4 | 27.11.2026 | Plugin 1.4.0: Bewertungshinweis (Review Notice 1.0.0), `uninstall.php` mit Multisite-Schleife; neuer Abschnitt 7 |
 | 1.3 | 08.10.2026 | Hero Teaser: Scroll-Reihenfolge „Image first" (Plugin 1.3.0) |
 | 1.2 | 06.10.2026 | Hero Teaser umgesetzt (Plugin 1.2.0); senkrechte Position als Startabstand statt oben/Mitte/unten |
 | 1.1 | 06.10.2026 | Registrierung und Einstellungsseite umgesetzt (Plugin 1.1.0); Option speichert ausgeschaltete Blöcke (`jgor_gblk_disabled_blocks`) |
