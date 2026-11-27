@@ -1,6 +1,6 @@
 # Gorres Blocks – Konzept und Aufbau
 
-Version: 1.2 · Stand: 06.10.2026 · Plugin-Version: 1.2.0
+Version: 1.3 · Stand: 08.10.2026 · Plugin-Version: 1.3.0
 
 ## 1. Zweck
 
@@ -96,6 +96,17 @@ Ablauf beim Scrollen (vom Nutzer bestätigt):
 3. Danach scrollt das Bild normal mit nach oben, der Beitrag folgt direkt
    darunter.
 
+Umgekehrte Reihenfolge, Einstellung „Scroll order" = „Image first"
+(Attribut `scrollOrder` = `image-first`, Klasse `is-image-first`; vom Nutzer
+am 08.10.2026 bestätigt):
+
+1. Die Seite lädt wie oben: Das Bild füllt den Viewport, der Kasten liegt
+   beim Startabstand darüber.
+2. Beim Scrollen bleibt der Kasten stehen, das Bild scrollt unter ihm nach
+   oben weg.
+3. Ist das Bild verschwunden, scrollt der Kasten selbst weg, der Beitrag
+   folgt direkt darunter.
+
 **Aufbau** (dynamischer Block, `render.php`, gespeichert werden nur die
 InnerBlocks des Kastens):
 
@@ -113,13 +124,23 @@ hoch, der Wrapper ebenso. Das Bild klebt also genau so lange, bis die
 Unterkante des Kastens die Oberkante des Bildes erreicht, für jede
 Kastenhöhe und ohne JavaScript.
 
+Bei `is-image-first` ist das Bild nicht sticky, die Spur hat kein
+padding-bottom, sondern am Ende ein `::after` mit Höhe H als Flex-Element.
+Der Kasten ist sticky bei `top = Versatz + Admin-Leiste + H × Startabstand`.
+Er hält damit genau H lang (so lange, wie das Bild zum Verschwinden braucht),
+rückt dabei in den Abstandhalter hinein und schließt danach bündig mit der
+Spur ab; der Beitrag folgt ohne Lücke. Ein Kasten, der höher ist als der
+Bildschirm unterhalb des Startabstands, zeigt sein unteres Ende erst nach dem
+Lösen.
+
 **Abweichung vom ursprünglichen Plan:** Die senkrechte Position ist keine
 Wahl oben/Mitte/unten, sondern ein Startabstand in Prozent der
 Bildschirmhöhe (0–90 %, Standard 50 %). „Mitte" und „unten" bräuchten die Höhe
 des Kastens, die CSS nicht kennt; mit fester Aufteilung bliebe das Bild nach
 dem Kasten leer stehen. Der Startabstand stimmt dagegen immer.
 
-**Einstellungen:** Bild (nur Mediathek, wegen srcset), Fokuspunkt,
+**Einstellungen:** Scroll-Reihenfolge (Kasten zuerst = Standard, Bild
+zuerst), Bild (nur Mediathek, wegen srcset), Fokuspunkt,
 Alternativtext (leer = aus der Mediathek), Abdunklung 0–90 %, Kasten
 waagerecht links/Mitte/rechts, Startabstand, Breite 20–100 % (mindestens 20rem
 bzw. volle Breite), Versatz für fixierte Header 0–300 px. Die Admin-Leiste
@@ -145,6 +166,7 @@ per `require_once`, weil `render.php` je Instanz eingebunden wird),
 
 | Version | Datum | Änderung |
 | --- | --- | --- |
+| 1.3 | 08.10.2026 | Hero Teaser: Scroll-Reihenfolge „Image first" (Plugin 1.3.0) |
 | 1.2 | 06.10.2026 | Hero Teaser umgesetzt (Plugin 1.2.0); senkrechte Position als Startabstand statt oben/Mitte/unten |
 | 1.1 | 06.10.2026 | Registrierung und Einstellungsseite umgesetzt (Plugin 1.1.0); Option speichert ausgeschaltete Blöcke (`jgor_gblk_disabled_blocks`) |
 | 1.0 | 06.10.2026 | Erste Fassung: Gerüst nach Ordnerschema, Namenswahl, Plan für Registrierung, Ein-/Ausschalten und Hero-Block |

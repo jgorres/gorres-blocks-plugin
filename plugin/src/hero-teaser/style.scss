@@ -8,6 +8,9 @@
  * box scrolls by and lets go exactly when the bottom edge of the box reaches
  * the top of the image. No script involved.
  *
+ * With the scroll order "image-first" the image scrolls normally and the box
+ * sticks instead, see the section at the end of this file.
+ *
  * --jgor-gblk-hero-top     where the image sticks: offset for a fixed header
  *                          plus the admin bar, if any.
  * --jgor-gblk-hero-height  height of the image: the rest of the screen.
@@ -104,4 +107,30 @@
 
 .jgor-gblk-hero__box > :last-child {
 	margin-bottom: 0;
+}
+
+/* Scroll order "image-first": the image scrolls with the page, the box sticks
+   where it starts. A spacer of one screen height at the end of the track keeps
+   the box in place exactly as long as the image needs to leave the screen;
+   then the box reaches the end of the track and scrolls away, and the post
+   follows right below it. The spacer is a flex item rather than padding, so
+   the box can move down into it. */
+.jgor-gblk-hero.is-image-first .jgor-gblk-hero__media {
+	position: relative;
+	top: auto;
+}
+
+.jgor-gblk-hero.is-image-first .jgor-gblk-hero__track {
+	padding-bottom: 0;
+}
+
+.jgor-gblk-hero.is-image-first .jgor-gblk-hero__track::after {
+	content: "";
+	flex: 0 0 auto;
+	height: var(--jgor-gblk-hero-height);
+}
+
+.jgor-gblk-hero.is-image-first .jgor-gblk-hero__box {
+	position: sticky;
+	top: calc(var(--jgor-gblk-hero-top) + var(--jgor-gblk-hero-height) * var(--jgor-gblk-hero-start, 0.5));
 }

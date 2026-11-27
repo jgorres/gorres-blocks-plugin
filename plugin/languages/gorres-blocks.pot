@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gorres Blocks 1.2.0\n"
+"Project-Id-Version: Gorres Blocks 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gorres-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-06T19:31:04+00:00\n"
+"POT-Creation-Date: 2026-10-08T13:31:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gorres-blocks\n"
@@ -83,129 +83,149 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: src/hero-teaser/edit.js:40
+#: build/hero-teaser/index.js:1
 msgid "Teaser headline"
 msgstr ""
 
-#: src/hero-teaser/edit.js:46
+#: build/hero-teaser/index.js:1
 msgid "A few sentences that make people read on …"
 msgstr ""
 
-#: src/hero-teaser/edit.js:55
+#: build/hero-teaser/index.js:1
+msgid "Box first"
+msgstr ""
+
+#: build/hero-teaser/index.js:1
+msgid "Image first"
+msgstr ""
+
+#: build/hero-teaser/index.js:1
 msgid "Left"
 msgstr ""
 
-#: src/hero-teaser/edit.js:56
+#: build/hero-teaser/index.js:1
 msgid "Center"
 msgstr ""
 
-#: src/hero-teaser/edit.js:57
+#: build/hero-teaser/index.js:1
 msgid "Right"
 msgstr ""
 
-#: src/hero-teaser/edit.js:171
+#: build/hero-teaser/index.js:1
 msgid "Replace image"
 msgstr ""
 
-#: src/hero-teaser/edit.js:174
+#: build/hero-teaser/index.js:1
 msgid "Remove image"
 msgstr ""
 
-#: src/hero-teaser/edit.js:180
+#: build/hero-teaser/index.js:1
 msgid "Image"
 msgstr ""
 
-#: src/hero-teaser/edit.js:185
+#: build/hero-teaser/index.js:1
 msgid "Focal point"
 msgstr ""
 
-#: src/hero-teaser/edit.js:194
+#: build/hero-teaser/index.js:1
 msgid "Alternative text"
 msgstr ""
 
-#: src/hero-teaser/edit.js:198
+#: build/hero-teaser/index.js:1
 msgid "Leave empty to use the alternative text from the media library."
 msgstr ""
 
-#: src/hero-teaser/edit.js:212
+#: build/hero-teaser/index.js:1
 msgid "Dimming (%)"
 msgstr ""
 
-#: src/hero-teaser/edit.js:223
+#: build/hero-teaser/index.js:1
 msgid "Teaser box"
 msgstr ""
 
-#: src/hero-teaser/edit.js:228
+#: build/hero-teaser/index.js:1
+msgid "Scroll order"
+msgstr ""
+
+#: build/hero-teaser/index.js:1
+msgid "The box stays in place while the image scrolls away, then the box follows."
+msgstr ""
+
+#: build/hero-teaser/index.js:1
+msgid "The image stays in place while the box scrolls away, then the image follows."
+msgstr ""
+
+#: build/hero-teaser/index.js:1
 msgid "Horizontal position"
 msgstr ""
 
-#: src/hero-teaser/edit.js:245
+#: build/hero-teaser/index.js:1
 msgid "Start position (%)"
 msgstr ""
 
-#: src/hero-teaser/edit.js:246
+#: build/hero-teaser/index.js:1
 msgid "Distance of the box from the top edge of the image when the page loads, as a share of the screen height."
 msgstr ""
 
-#: src/hero-teaser/edit.js:263
+#: build/hero-teaser/index.js:1
 msgid "Width (%)"
 msgstr ""
 
-#: src/hero-teaser/edit.js:264
+#: build/hero-teaser/index.js:1
 msgid "Share of the available width. On narrow screens the box uses at least 20rem or the full width."
 msgstr ""
 
-#: src/hero-teaser/edit.js:281
+#: build/hero-teaser/index.js:1
 msgid "Fixed header"
 msgstr ""
 
-#: src/hero-teaser/edit.js:287
+#: build/hero-teaser/index.js:1
 msgid "Offset from the top (px)"
 msgstr ""
 
-#: src/hero-teaser/edit.js:291
+#: build/hero-teaser/index.js:1
 msgid "Height of a fixed header of the theme, so the image sticks right below it. The admin bar is taken into account automatically."
 msgstr ""
 
-#: src/hero-teaser/edit.js:319
+#: build/hero-teaser/index.js:1
 msgid "Hero image"
 msgstr ""
 
-#: src/hero-teaser/edit.js:320
+#: build/hero-teaser/index.js:1
 msgid "Choose an image from the media library or upload one."
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block title"
 msgid "Hero Teaser"
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block description"
-msgid "A screen-high image with a teaser box on top. The box scrolls away first, then the image follows and the post comes up."
+msgid "A screen-high image with a teaser box on top. Either the box scrolls away first and then the image, or the other way round; then the post comes up."
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block keyword"
 msgid "hero"
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block keyword"
 msgid "teaser"
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block keyword"
 msgid "sticky"
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block keyword"
 msgid "scroll"
 msgstr ""
 
-#: src/hero-teaser/block.json
+#: build/hero-teaser/block.json
 msgctxt "block keyword"
 msgid "cover"
 msgstr ""

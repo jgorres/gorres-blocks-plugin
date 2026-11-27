@@ -5,7 +5,7 @@ Tags: blocks, block editor, hero, scroll, sticky
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Gorres Blocks is a small collection of blocks for the block editor. Every block 
 
 = Blocks =
 
-* **Hero Teaser** — a screen-high image with a teaser box on top. While the visitor scrolls, the image stays in place and the box moves up across it. As soon as the box has left the screen, the image scrolls away too and the post follows. Set the start position, width and horizontal position of the box, the dimming and focal point of the image, and an offset for themes with a fixed header. Colours, border, shadow and padding of the box come from the usual block settings.
+* **Hero Teaser** — a screen-high image with a teaser box on top. While the visitor scrolls, the image stays in place and the box moves up across it. As soon as the box has left the screen, the image scrolls away too and the post follows. Or the other way round: the box stays in place while the image scrolls away, then the box follows. Set the scroll order, the start position, width and horizontal position of the box, the dimming and focal point of the image, and an offset for themes with a fixed header. Colours, border, shadow and padding of the box come from the usual block settings.
 
 = Built to behave =
 
@@ -42,6 +42,9 @@ No. All code and styles ship with the plugin.
 
 == Changelog ==
 
+= 1.3.0 =
+* Hero Teaser: new setting Scroll order. The image can now scroll away first while the box stays in place.
+
 = 1.2.0 =
 * New block: Hero Teaser.
 
@@ -53,6 +56,9 @@ No. All code and styles ship with the plugin.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Hero Teaser: the image can now scroll away before the box.
 
 = 1.2.0 =
 New block: Hero Teaser.

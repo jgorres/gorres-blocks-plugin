@@ -51,6 +51,11 @@ const TEMPLATE = [
 	],
 ];
 
+const SCROLL_ORDER_OPTIONS = [
+	{ value: 'box-first', label: __( 'Box first', 'gorres-blocks' ) },
+	{ value: 'image-first', label: __( 'Image first', 'gorres-blocks' ) },
+];
+
 const BOX_ALIGN_OPTIONS = [
 	{ value: 'left', label: __( 'Left', 'gorres-blocks' ) },
 	{ value: 'center', label: __( 'Center', 'gorres-blocks' ) },
@@ -95,12 +100,14 @@ export default function Edit( { attributes, setAttributes } ) {
 		boxAlign,
 		boxWidth,
 		topOffset,
+		scrollOrder,
 	} = attributes;
 
 	const hasImage = mediaId > 0 && '' !== mediaUrl;
 	const align = [ 'left', 'center', 'right' ].includes( boxAlign )
 		? boxAlign
 		: 'left';
+	const order = 'image-first' === scrollOrder ? 'image-first' : 'box-first';
 
 	const style = {
 		'--jgor-gblk-hero-offset': `${ clamp( topOffset, 0, 300, 0 ) }px`,
@@ -118,6 +125,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		className: [
 			'jgor-gblk-hero',
 			`is-box-${ align }`,
+			`is-${ order }`,
 			hasImage ? '' : 'has-no-image',
 		]
 			.filter( Boolean )
@@ -221,6 +229,35 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Teaser box', 'gorres-blocks' ) }>
+					<ToggleGroupControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						isBlock
+						label={ __( 'Scroll order', 'gorres-blocks' ) }
+						help={
+							'image-first' === order
+								? __(
+										'The box stays in place while the image scrolls away, then the box follows.',
+										'gorres-blocks'
+									)
+								: __(
+										'The image stays in place while the box scrolls away, then the image follows.',
+										'gorres-blocks'
+									)
+						}
+						value={ order }
+						onChange={ ( value ) =>
+							setAttributes( { scrollOrder: value } )
+						}
+					>
+						{ SCROLL_ORDER_OPTIONS.map( ( option ) => (
+							<ToggleGroupControlOption
+								key={ option.value }
+								value={ option.value }
+								label={ option.label }
+							/>
+						) ) }
+					</ToggleGroupControl>
 					<ToggleGroupControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

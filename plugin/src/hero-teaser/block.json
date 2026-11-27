@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "gorres-blocks/hero-teaser",
-	"version": "1.2.0",
+	"version": "1.3.0",
 	"title": "Hero Teaser",
 	"category": "media",
 	"icon": "cover-image",
-	"description": "A screen-high image with a teaser box on top. The box scrolls away first, then the image follows and the post comes up.",
+	"description": "A screen-high image with a teaser box on top. Either the box scrolls away first and then the image, or the other way round; then the post comes up.",
 	"keywords": [ "hero", "teaser", "sticky", "scroll", "cover" ],
 	"textdomain": "gorres-blocks",
 	"supports": {
@@ -75,6 +75,11 @@
 		"topOffset": {
 			"type": "number",
 			"default": 0
+		},
+		"scrollOrder": {
+			"type": "string",
+			"enum": [ "box-first", "image-first" ],
+			"default": "box-first"
 		}
 	},
 	"example": {

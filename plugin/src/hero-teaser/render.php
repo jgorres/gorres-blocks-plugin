@@ -11,7 +11,9 @@
  *
  * The wrapper is as tall as the track, so the image stays in place for exactly
  * as long as it takes the box to leave the screen at the top. Then the image
- * scrolls away and the post follows. Everything is plain CSS, see style.scss.
+ * scrolls away and the post follows. With the scroll order "image-first" the
+ * roles swap: the box stays in place while the image scrolls away, then the
+ * box follows. Everything is plain CSS, see style.scss.
  *
  * @package Gorres_Blocks
  *
@@ -28,11 +30,15 @@ $jgor_gblk_box_align = isset( $attributes['boxAlign'] ) && in_array( $attributes
 	? $attributes['boxAlign']
 	: 'left';
 
+$jgor_gblk_scroll_order = isset( $attributes['scrollOrder'] ) && 'image-first' === $attributes['scrollOrder']
+	? 'image-first'
+	: 'box-first';
+
 $jgor_gblk_image = jgor_gblk_hero_image( $attributes );
 
 $jgor_gblk_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => 'jgor-gblk-hero is-box-' . $jgor_gblk_box_align . ( '' === $jgor_gblk_image ? ' has-no-image' : '' ),
+		'class' => 'jgor-gblk-hero is-box-' . $jgor_gblk_box_align . ' is-' . $jgor_gblk_scroll_order . ( '' === $jgor_gblk_image ? ' has-no-image' : '' ),
 		'style' => jgor_gblk_hero_wrapper_style( $attributes ),
 	)
 );
