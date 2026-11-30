@@ -1,6 +1,6 @@
 # Gorres Blocks – Konzept und Aufbau
 
-Version: 1.4 · Stand: 27.11.2026 · Plugin-Version: 1.4.0
+Version: 1.5 · Stand: 30.11.2026 · Plugin-Version: 1.4.0
 
 ## 1. Zweck
 
@@ -165,7 +165,7 @@ per `require_once`, weil `render.php` je Instanz eingebunden wird),
 
 ## 7. Bewertungshinweis (Review Notice)
 
-Gemeinsames Modul aus `~/dev/jgorres-im-WP-Repository/_review-notice/` (Modul 1.0.0, Konzept
+Gemeinsames Modul aus `~/dev/jgorres-im-WP-Repository/_review-notice/` (Modul 1.1.0 seit 30.11.2026, vorher 1.0.0; Konzept
 dort). Es bittet Administratoren 14 Tage nach der Aktivierung einmal um eine Bewertung im
 WordPress-Verzeichnis: drei Links ohne JavaScript (bewerten, 30 Tage vertagen, nie wieder),
 Status je Benutzer, keine Datenübertragung. Eingebaut mit Plugin 1.4.0.
@@ -196,6 +196,7 @@ Status je Benutzer, keine Datenübertragung. Eingebaut mit Plugin 1.4.0.
 
 | Version | Datum | Änderung |
 | --- | --- | --- |
+| 1.5 | 30.11.2026 | Bewertungshinweis: Kopie auf Modul 1.1.0 erneuert (Zeitstempel wird nur auf Dashboard, Plugin-Liste und Einstellungsseite gelesen statt bei jedem Admin-Aufruf, User-Meta bei der Deinstallation einmal gelöscht); Einbau am 30.11.2026 durchgesehen, ohne Befund; Plugin-Version bleibt 1.4.0, weil unveröffentlicht |
 | 1.4 | 27.11.2026 | Plugin 1.4.0: Bewertungshinweis (Review Notice 1.0.0), `uninstall.php` mit Multisite-Schleife; neuer Abschnitt 7 |
 | 1.3 | 08.10.2026 | Hero Teaser: Scroll-Reihenfolge „Image first" (Plugin 1.3.0) |
 | 1.2 | 06.10.2026 | Hero Teaser umgesetzt (Plugin 1.2.0); senkrechte Position als Startabstand statt oben/Mitte/unten |
